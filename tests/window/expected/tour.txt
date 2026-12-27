@@ -1,0 +1,18 @@
+font 'DejaVu Sans'
+
+=== tour
+   ~ file #x#: window #x#, # problem(s)
+   ~ layout #x#: window #x#, # problem(s)
+   ~ settings #x#: window #x#, # problem(s)
+   ~ settings #x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ settings #x#: column # wide, # problem(s)
+   ~ print #x#: window #x#, # problem(s)
+   ~ print-turn #x#: window #x#, # problem(s)
+   ~ file #x#: window #x#, # problem(s)
+   ~ layout #x#: window #x#, # problem(s)
+   ~ settings #x#: window #x#, # problem(s)
+   ~ settings #x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ settings #x#: column # wide, # problem(s)
+   ~ print #x#: window #x#, # problem(s)
+   ~ print-turn #x#: window #x#, # problem(s)
+   layout problems: 0

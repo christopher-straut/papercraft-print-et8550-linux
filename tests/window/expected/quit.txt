@@ -1,0 +1,13 @@
+font 'DejaVu Sans'
+
+=== quit
+## printed: Quit beside Print another file
+   trail '✓ File › Layout › ✓ Print settings › ● Print' | file 'bleed-letter.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '1 of 1 page sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓
+     step 'Load the paper: Page 1': Print page 1 again (hidden)
+   box '': 'Every page was sent to the printer.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 1' | stop (hidden)
+   back quit next 'Print another file' (main) status 'Page 1 was sent to the printer.'
+   the window closed: 1

@@ -1,0 +1,76 @@
+font 'DejaVu Sans'
+
+=== waiting-list-return
+   ok between the fronts and the backs, the button at the top is off
+## a.pdf, stopped after its fronts
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'a.pdf' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [b.pdf / photo.jpg]
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 4 steps.' | progress '1 of 4 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3 | Turn the paper over: 4
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## the photo picked from the button at the top
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'photo.jpg' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [b.pdf / a.pdf]
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 shrink 0 (off) (hidden) tip ''
+   captions 'Photo' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status '[note] a.pdf is now on the waiting list.'
+   ok the file left waits at the end of the list
+   ok the message says that the file left waits
+## back to a.pdf
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'a.pdf' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [b.pdf / photo.jpg]
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 4 steps.' | progress '1 of 4 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3 | Turn the paper over: 4
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status '[note] Printing a.pdf goes on where it stopped.'
+   ok the file comes back on Print, stopped, with its fronts printed and its backs to print
+   ok the message says that printing goes on where it stopped
+   ok the button at the top is on, and the photo waits
+   ok the photo comes back with the part chosen and its 4 copies
+   ok the new file waits at the end of the list
+## a file picked that is no longer there
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'photo.jpg' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [b.pdf / a.pdf]
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 shrink 0 (off) (hidden) tip ''
+   captions 'Photo' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status '[error] The file RUN/made/gone.pdf does not exist.'
+   ok the photo stays on show, and the message names the file
+   ok the file that is gone is off the list, and the other files wait as before
+## a.pdf picked after it was written again
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'a.pdf' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [b.pdf / photo.jpg]
+   Layout: '5 pages on 3 sheets of paper' | 1+2 3+4 5 | both (off) one
+     card 'Pages 1 and 2: front and back': Print page 2 on its own sheet of paper / Move pages 1 and 2 earlier (off) / Move pages 1 and 2 later / Leave out pages 1 and 2
+     card 'Pages 3 and 4: front and back': Print page 4 on its own sheet of paper / Move pages 3 and 4 earlier / Move pages 3 and 4 later / Leave out pages 3 and 4
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later (off) / Leave out page 5
+   back quit (hidden) next 'Next' status '[note] photo.jpg is now on the waiting list.'
+   ok the file starts afresh on Layout, with nothing printed
+   ok the file opened is off the list, and the file left waits
+   ok a file taken off the list and opened again starts with 1 copy
+   ok the file left for it waits
+   ok b.pdf is printed in full
+   ok a file printed in full is left off the list
+   ok the menu shows the & of a name
+   ok a long name is shortened, and the entry's hover text has the whole name
+   ok the message names the button at the top

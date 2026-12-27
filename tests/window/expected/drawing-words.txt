@@ -1,0 +1,32 @@
+font 'DejaVu Sans'
+
+=== drawing-words
+   ok the PDF opens on Layout before its pages are drawn
+   ok on Layout, every sheet says Drawing… while its picture is drawn
+   ok the words are gone when the pictures are there
+   ok on Print settings, the preview says Drawing page 1… while the page is drawn
+   ok the words stay while the window brings itself up to date
+   ok the words are gone when the page is there
+## drawn, late
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'low.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 2' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+   ok on Layout, the sheets say Drawing… while pdftocairo runs
+   ok the words are gone when no page could be drawn
+   ok on Print settings, the preview says Drawing page 1… while pdftocairo runs
+## a PDF that pdftocairo can't draw
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 5' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status '[error] pdftocairo: the test stand-in draws no page'
+   ok the words are gone when the page can't be drawn
+   ok the message says what pdftocairo said

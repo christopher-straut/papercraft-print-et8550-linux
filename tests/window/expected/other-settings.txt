@@ -1,0 +1,94 @@
+font 'DejaVu Sans'
+
+=== other-settings
+   window 'Other print settings': 'Choose the pages that print with other print settings.'
+     rows: Page 1 | Page 2 | Page 3 | Page 4 | Page 5
+     Use other print settings with nothing chosen (off)
+     with every page chosen (off)
+     with pages 4 and 5 chosen
+## pages 4 and 5 with other print settings: their own step
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings for pages 4 and 5 · 2 of 2' | position 'Page 4 of 5' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 4' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## pages 4 and 5 on Legal
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings for pages 4 and 5 · 2 of 2' | position 'Page 4 of 5' previous (off) next
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '8.5x14 (Legal)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 4' / '' (hidden) notice '[note] Page 4 is 8.5 x 11 in, and will print at exact size in the middle of the 8.5x14 (Legal) paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Print: a change of paper
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 2 steps, with 1 change of paper.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3] | Change the paper: 4 5
+     step 'Load the paper: Pages 1 to 3': Skip page 1 / Skip page 2 / Skip page 3
+     step 'Change the paper: Pages 4 and 5': Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 3 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## pages 4 and 5 back on Letter, then Back: one set of settings again
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 5' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Cancel: nothing changed
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 5' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## pages 3 to 5 split again: pages 4 and 5 on A4
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings for pages 4 and 5 · 3 of 3' | position 'Page 4 of 5' previous (off) next
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '210x297 mm (A4)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 4' / '' (hidden) notice '[note] Page 4 is 8.5 x 11 in, and will print at exact size in the middle of the 210x297 mm (A4) paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+   ok the note is about page 4
+## three sets of settings: pages 1 and 2 on Letter
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings for pages 1 and 2 · 1 of 3' | position 'Page 1 of 5' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+   ok page 1, on its own size of paper, has no note
+## pages 1 and 2 changed to Legal, the same as page 3, then Next: the A4 pages
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings for pages 4 and 5 · 2 of 2' | position 'Page 4 of 5' previous (off) next
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '210x297 mm (A4)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 4' / '' (hidden) notice '[note] Page 4 is 8.5 x 11 in, and will print at exact size in the middle of the 210x297 mm (A4) paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+   ok the note is about page 4 again
+## back to Letter, and through to Print
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 2 steps, with 1 change of paper.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3] | Change the paper: 4 5
+     step 'Load the paper: Pages 1 to 3': Skip page 1 / Skip page 2 / Skip page 3
+     step 'Change the paper: Pages 4 and 5': Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 3 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''

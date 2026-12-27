@@ -1,0 +1,9 @@
+font 'DejaVu Sans'
+
+=== driver-version
+## a newer driver
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file '' | note '[warning] The chosen printer's Epson driver is version 1.2.50. Papercraft Print ET-8550 was checked with version 1.2.44, so margins, borderless edges and the sizes 11x14, 11x17 (Tabloid) and 12x12 may print slightly differently.'
+   File: open
+   back (hidden) (off) quit (hidden) next 'Next' (off) status ''
+   ok the note names both versions
+   ok the PDF can be printed

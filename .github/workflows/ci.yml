@@ -1,0 +1,158 @@
+name: CI
+
+# One run per change: a pull request runs once, and so does a push to
+# main or a version tag. A run for a version tag also drafts a release.
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+# A run may read the repository. The release job at the end is the one
+# job that may write to it.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test on Debian 13
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    outputs:
+      artifact: ${{ steps.artifact.outputs.name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Build dependencies come from debian/control, so a missing
+      # Build-Depends entry fails here, before a user's computer finds it.
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends dpkg-dev
+          apt-get build-dep -y --no-install-recommends ./
+
+      # The version is written in four places, and a release is tagged
+      # with it. debian/changelog is the one the package is named after.
+      - name: Check the version
+        run: |
+          version=$(dpkg-parsechangelog -S Version)
+          in_cmake=$(sed -n 's/^project(.* VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          in_metainfo=$(sed -n 's/.*<release version="\([^"]*\)".*/\1/p' packaging/*.metainfo.xml | head -n 1)
+          in_man=$(sed -n 's/^\.TH .*"papercraft-print-et8550 \([^"]*\)".*/\1/p' packaging/papercraft-print-et8550.1)
+          echo "debian/changelog $version, CMakeLists.txt $in_cmake, metainfo $in_metainfo, man page $in_man"
+          for other in "$in_cmake" "$in_metainfo" "$in_man"; do
+            [ "$other" = "$version" ] || { echo "the version is not the same in all four places"; exit 1; }
+          done
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "the tag $GITHUB_REF_NAME does not match version $version"; exit 1
+          fi
+
+      # Built beside the source folder, so the source package below holds
+      # no built files.
+      - name: Build the app and its checks
+        run: |
+          cmake -S . -B ../checks -DBUILD_CHECKS=ON
+          cmake --build ../checks -j "$(nproc)"
+
+      # The checks open PDFs with poppler-utils, as the app does. They run
+      # as an ordinary user: two of them make a file unreadable and a
+      # folder read-only, which root ignores. The steps of window-check
+      # walk through the window with stand-ins for lp, lpstat, lpoptions
+      # and heif-dec, and draw the window with DejaVu Sans. The script of
+      # the release job runs here too, with a stand-in for gh.
+      - name: Run the checks
+        run: |
+          apt-get install -y --no-install-recommends poppler-utils fonts-dejavu-core
+          useradd --create-home checks
+          chown -R checks: ../checks
+          runuser -u checks -- env HOME=/home/checks QT_QPA_PLATFORM=offscreen ctest --test-dir ../checks --output-on-failure -j "$(nproc)"
+
+      # A full build (source and binary) so dpkg-source checks the
+      # version against debian/source/format.
+      - name: Build the Debian package
+        run: |
+          dpkg-buildpackage -us -uc
+
+      # Lint before moving the .deb files: lintian finds them through the
+      # .changes file, which lists them next to itself in the parent folder.
+      - name: Lint the Debian package
+        run: |
+          apt-get install -y --no-install-recommends lintian
+          lintian --fail-on error,warning --pedantic --info ../papercraft-print-et8550_*_amd64.changes
+
+      - name: Collect the packages
+        run: |
+          mkdir -p dist
+          mv ../*.deb dist/
+
+      - name: Check the package
+        run: |
+          apt-get install -y --no-install-recommends desktop-file-utils appstream
+          desktop-file-validate packaging/papercraft-print-et8550.desktop
+          appstreamcli validate --no-net packaging/*.metainfo.xml
+          dpkg-deb --info dist/papercraft-print-et8550_*_amd64.deb
+          dpkg-deb --contents dist/papercraft-print-et8550_*_amd64.deb
+          for file in bin/papercraft-print-et8550 \
+              share/applications/papercraft-print-et8550.desktop \
+              share/metainfo/io.github.christopher_straut.papercraft-print-et8550.metainfo.xml \
+              share/man/man1/papercraft-print-et8550.1.gz \
+              share/icons/hicolor/scalable/apps/papercraft-print-et8550.svg; do
+            dpkg-deb --contents dist/papercraft-print-et8550_*_amd64.deb | grep -q "usr/$file\$" ||
+              { echo "$file is not in the package"; exit 1; }
+          done
+
+      # Installed the way the README says, on a system that has nothing
+      # yet: a package the app needs and doesn't name fails here. Then the
+      # window opens, with no screen, and stays open until timeout ends it
+      # after five seconds (exit status 124).
+      - name: Install the package and start the app
+        run: |
+          apt-get install -y ./dist/papercraft-print-et8550_*_amd64.deb
+          papercraft-print-et8550 --version
+          status=0
+          XDG_RUNTIME_DIR=$(mktemp -d) QT_QPA_PLATFORM=offscreen timeout 5 papercraft-print-et8550 || status=$?
+          [ "$status" -eq 124 ] || { echo "the app ended by itself with status $status"; exit 1; }
+
+      # Every run keeps its package for a week, so a fix can be tried on
+      # a real printer before a release. The package file carries the
+      # version of the last release, so the artifact is named after the
+      # commit to tell a test build from the release file.
+      - name: Name the artifact
+        id: artifact
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: echo "name=papercraft-print-et8550-deb-$(echo "$SHA" | cut -c1-7)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: dist/papercraft-print-et8550_*_amd64.deb
+          if-no-files-found: error
+          retention-days: 7
+
+  # For a version tag, once every step above has passed: a draft release
+  # with the package this run built and tested. GitHub shows the draft
+  # only to the people who can change the repository, until one of them
+  # publishes it. A run started again for the same tag replaces the
+  # package of the draft, and leaves a published release as it is.
+  release:
+    name: Draft the release
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist
+
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: sh packaging/draft-release.sh "$GITHUB_REF_NAME" dist/papercraft-print-et8550_*_amd64.deb

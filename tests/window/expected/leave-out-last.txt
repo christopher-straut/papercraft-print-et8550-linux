@@ -1,0 +1,4 @@
+font 'DejaVu Sans'
+
+=== leave-out-last
+   ok pages 1 to 4 are still printed: Load the paper: 1✓ 2✓ 3✓ 4✓

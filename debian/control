@@ -1,0 +1,28 @@
+Source: papercraft-print-et8550
+Section: graphics
+Priority: optional
+Maintainer: Christopher Straut <chris@straut.net>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ qt6-base-dev (>= 6.6),
+ zlib1g-dev
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/christopher-straut/papercraft-print-et8550-linux
+
+Package: papercraft-print-et8550
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, cups-client, poppler-utils
+Recommends: libheif-examples, qt6-svg-plugins, qt6-wayland
+Description: print PDFs and photos on the Epson ET-8550 at their true size
+ Papercraft Print ET-8550 prints PDFs and photos on the Epson ET-8550
+ exactly as designed: PDFs at their true size, on one side or both, and as
+ sharp as Epson's Linux driver allows. The app remembers the print settings
+ for each paper you use.
+ .
+ The app needs Epson's Linux driver, epson-inkjet-printer-escpr2,
+ available separately from Epson, and the printer added with that driver.
+ .
+ This is an independent project. It is not affiliated with, endorsed by,
+ or supported by Epson.

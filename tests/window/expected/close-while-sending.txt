@@ -1,0 +1,7 @@
+font 'DejaVu Sans'
+
+=== close-while-sending
+   ok the app ends by itself
+   ~ # of the # pages were sent
+   ok no page after the page on its way was sent
+   ok the plan kept says the pages sent are printed, and no page after them

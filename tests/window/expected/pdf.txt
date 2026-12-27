@@ -1,0 +1,152 @@
+font 'DejaVu Sans'
+
+=== pdf
+## kit.pdf opened: Layout, every page on one side
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 5 sheets of paper' | 1 2 3 4 5 | both one (off)
+     card 'Page 1: one side': Put page 2 on the back / Move page 1 earlier (off) / Move page 1 later / Leave out page 1
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later / Leave out page 4
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later (off) / Leave out page 5
+   back quit (hidden) next 'Next' status ''
+## page 2 on the back of page 1
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 4 sheets of paper' | 1+2 3 4 5 | both one
+     card 'Pages 1 and 2: front and back': Print page 2 on its own sheet of paper / Move pages 1 and 2 earlier (off) / Move pages 1 and 2 later / Leave out pages 1 and 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later / Leave out page 4
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later (off) / Leave out page 5
+   back quit (hidden) next 'Next' status ''
+## page 4 on the back of page 3, from a sheet of its own
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 3 sheets of paper' | 1+2 3+4 5 | both (off) one
+     card 'Pages 1 and 2: front and back': Print page 2 on its own sheet of paper / Move pages 1 and 2 earlier (off) / Move pages 1 and 2 later / Leave out pages 1 and 2
+     card 'Pages 3 and 4: front and back': Print page 4 on its own sheet of paper / Move pages 3 and 4 earlier / Move pages 3 and 4 later / Leave out pages 3 and 4
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later (off) / Leave out page 5
+   back quit (hidden) next 'Next' status ''
+## page 4 on a sheet of its own, page 5 on its back
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 3 sheets of paper' | 1+2 3 4+5 | both one
+     card 'Pages 1 and 2: front and back': Print page 2 on its own sheet of paper / Move pages 1 and 2 earlier (off) / Move pages 1 and 2 later / Leave out pages 1 and 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Pages 4 and 5: front and back': Print page 5 on its own sheet of paper / Move pages 4 and 5 earlier / Move pages 4 and 5 later (off) / Leave out pages 4 and 5
+   back quit (hidden) next 'Next' status ''
+## page 4 on the back of page 3 again, from the front of a sheet: page 5 gets a sheet of its own
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 3 sheets of paper' | 1+2 3+4 5 | both (off) one
+     card 'Pages 1 and 2: front and back': Print page 2 on its own sheet of paper / Move pages 1 and 2 earlier (off) / Move pages 1 and 2 later / Leave out pages 1 and 2
+     card 'Pages 3 and 4: front and back': Print page 4 on its own sheet of paper / Move pages 3 and 4 earlier / Move pages 3 and 4 later / Leave out pages 3 and 4
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later (off) / Leave out page 5
+   back quit (hidden) next 'Next' status ''
+## page 4 later, pages 1 and 2 left out
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '3 pages on 3 sheets of paper' | 3 5 4 | left out: 1 2 | both (off) one (off)
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier (off) / Move page 3 later / Leave out page 3
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later / Leave out page 5
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+     left out 'Page 1': Put page 1 back
+     left out 'Page 2': Put page 2 back
+   back quit (hidden) next 'Next' status ''
+## page 2 back: on a sheet of its own, before page 3
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '4 pages on 4 sheets of paper' | 2 3 5 4 | left out: 1 | both one (off)
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier (off) / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later / Leave out page 5
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+     left out 'Page 1': Put page 1 back
+   back quit (hidden) next 'Next' status ''
+## every page on both sides: pages that follow each other pair up in printing order
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '4 pages on 3 sheets of paper' | 2+3 5 4 | left out: 1 | both (off) one
+     card 'Pages 2 and 3: front and back': Print page 3 on its own sheet of paper / Move pages 2 and 3 earlier (off) / Move pages 2 and 3 later / Leave out pages 2 and 3
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later / Leave out page 5
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+     left out 'Page 1': Put page 1 back
+   back quit (hidden) next 'Next' status ''
+## the first sheet of paper turned over
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '4 pages on 3 sheets of paper' | 2+3 5 4 | left out: 1 | both (off) one
+     card 'Pages 2 and 3: front and back' (turned over): Print page 3 on its own sheet of paper / Move pages 2 and 3 earlier (off) / Move pages 2 and 3 later / Leave out pages 2 and 3
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later / Leave out page 5
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+     left out 'Page 1': Put page 1 back
+   back quit (hidden) next 'Next' status ''
+## every page on one side again, page 1 back
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 5 sheets of paper' | 1 2 3 5 4 | both one (off)
+     card 'Page 1: one side': Put page 2 on the back / Move page 1 earlier (off) / Move page 1 later / Leave out page 1
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later / Leave out page 5
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+   back quit (hidden) next 'Next' status ''
+## Print settings for every page
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 5' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Next page twice: page 3
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 3 of 5' previous next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 3' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+   a click on the page leaves the preview as it was: 1, hover text ''
+   ~ the preview at #.# times: #x# pixels
+   ok the preview is the page shrunk to the preview's pixels: 0 of them clearly off
+## Print
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 5 4]
+     step 'Load the paper: Pages 1 to 3, 5 and 4': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 5 / Skip page 4
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## 2 copies
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 2 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 5 4]
+     step 'Load the paper: Pages 1 to 3, 5 and 4': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 5 / Skip page 4
+   box 'Load the paper': 'Load at least 10 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## Layout from the trail
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 5 sheets of paper' | 1 2 3 5 4 | both one (off)
+     card 'Page 1: one side': Put page 2 on the back / Move page 1 earlier (off) / Move page 1 later / Leave out page 1
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later / Leave out page 5
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+   back quit (hidden) next 'Next' status ''
+## Print from the trail
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 5 4]
+     step 'Load the paper: Pages 1 to 3, 5 and 4': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 5 / Skip page 4
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## a PDF of one page opens on Print settings
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'bleed-letter.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (warning): 'Page 1 has artwork to its edges, and Borderless is off in Print settings'
+     line 'With borders, the printer leaves the outer 1/8 inch of each sheet of paper white, so artwork there will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x14 (Legal) and turn on Borderless' menu [8.5x14 (Legal), with Borderless on (recommended) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups (hidden) '' | borderless | shrink 'Turn on Shrink pages to fit the paper (97%)'
+   back quit (hidden) next 'Next' status ''

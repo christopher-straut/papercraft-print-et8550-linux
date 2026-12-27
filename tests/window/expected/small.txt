@@ -1,0 +1,4 @@
+font 'DejaVu Sans'
+
+=== small
+   ~ asked for #x#, window is #x# (smallest #x#)

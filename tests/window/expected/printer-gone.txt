@@ -1,0 +1,18 @@
+font 'DejaVu Sans'
+
+=== printer-gone
+## the printer is gone between the sides
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'sample.pdf' | note (hidden) ''
+   Print: printer '' (off) copies 1 (off) | 'Printing takes 4 steps.' | progress '1 of 4 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3 | Turn the paper over: 4
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem '[error] Printing started on Second printer, and the app can't find that printer now. The app looks for the printer again each time you come back to this window. To use another printer, click Stop.'
+   print 'Print page 2 on the back' (off) | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 1 was sent to the printer.'
+   ok nothing prints on the other printer
+   ok the printer is back: printing goes on
+   ok after Stop, the other printer can be used

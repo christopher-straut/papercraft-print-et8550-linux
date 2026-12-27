@@ -1,0 +1,15 @@
+font 'DejaVu Sans'
+
+=== two-causes
+## an 11 x 17 page and a Letter page to its edges, on Letter
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 2' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice '[note] Page 1 is 11 x 17 in, and will print at exact size in the middle of the 8.5x11 (Letter) paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (warning): 'Page 1 is bigger than the 8.5x11 (Letter) paper chosen in Print settings'
+     line 'Page 1 is 11 x 17 in. Artwork that doesn't fit on the 8.5x11 (Letter) paper will be cut off.'
+     • 'Page 2 has artwork to its edges, and Borderless is off in Print settings. With borders, the printer leaves the outer 1/8 inch of each sheet of paper white, so artwork there will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 11x17 (Tabloid)' menu [11x17 (Tabloid) (recommended) / 297x420 mm (A3) / 13x19 (Super B)] | groups 'Print page 1 on 11x17 (Tabloid) and page 2 on 8.5x11 (Letter) with Borderless on' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (67%)'
+   back quit (hidden) next 'Next' status ''

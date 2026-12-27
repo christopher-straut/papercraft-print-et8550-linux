@@ -1,0 +1,23 @@
+font 'DejaVu Sans'
+
+=== between-sides
+   ok the front is printed
+   ok the same profile again changes nothing
+   ok another paper size: the front prints again
+## the front to print again
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'sample.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 4 steps.' | progress (hidden) '0 of 4 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3 | Turn the paper over: 4
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+   box 'Load the paper': 'Load a blank sheet of 210x297 mm (A4) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+   ok the front is printed
+   ok another ink: the front prints again
+   ok the front is printed at its true size
+   ok shrinking turned on: the front prints again
+   ok opened again: the front is still printed

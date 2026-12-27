@@ -1,0 +1,11 @@
+#!/bin/sh
+# test stand-in for lp: keeps the arguments of each call in a file of the folder $OUT, named after the
+# call's number and $CASE, and prints nothing. With $FAIL_AT set, the call of that number and every call
+# after it fails, as lp does when the printer system refuses a page.
+i=$(ls "$OUT" | wc -l)
+i=$((i + 1))
+if [ -n "$FAIL_AT" ] && [ "$i" -ge "$FAIL_AT" ]; then
+    echo "lp: the test stand-in refuses this copy" >&2
+    exit 1
+fi
+echo "$*" > "$OUT/$(printf %04d "$i")-$CASE.args"

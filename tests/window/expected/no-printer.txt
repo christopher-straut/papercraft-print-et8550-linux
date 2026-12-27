@@ -1,0 +1,29 @@
+font 'DejaVu Sans'
+
+=== no-printer
+## no ET-8550 is set up
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file '' | note '[error] No ET-8550 set up with Epson's driver was found. Install Epson's driver, epson-inkjet-printer-escpr2, and add the ET-8550 with that driver. Papercraft Print ET-8550 looks for the printer again each time you come back to this window.'
+   File: open
+   back (hidden) (off) quit (hidden) next 'Next' (off) status ''
+   ok the note says that no ET-8550 was found
+## a PDF on Print
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note '[error] No ET-8550 set up with Epson's driver was found. Install Epson's driver, epson-inkjet-printer-escpr2, and add the ET-8550 with that driver. Papercraft Print ET-8550 looks for the printer again each time you come back to this window.'
+   Print: printer '' (hidden) copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' (off) | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+   ok nothing can be printed
+## the ET-8550 was set up meanwhile
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+   ok the note is gone, and the PDF can be printed on the ET-8550
+   ok the printer of another make isn't on the list

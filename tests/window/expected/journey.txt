@@ -1,0 +1,258 @@
+font 'DejaVu Sans'
+
+=== journey
+## kit.pdf: every page in one step
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## page 3 skipped
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '0 of 5 pages sent to the printer, 1 skipped.' | pages at 100%
+   plan: [Load the paper: 1 2 3- 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Don't skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 4 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## the step printed: pages 1, 2, 4 and 5 done, page 3 skipped: done
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '4 of 5 pages sent to the printer, 1 skipped.' | pages at 100%
+   plan: Load the paper: 1✓ 2✓ 3- 4✓ 5✓
+     step 'Load the paper: Pages 1 to 5': Print page 1 again / Print page 2 again / Don't skip page 3 / Print page 4 again / Print page 5 again
+   box '': 'Every page was sent to the printer or skipped.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 1' | stop (hidden)
+   back quit next 'Print another file' (main) status '4 pages were sent to the printer.'
+## page 2 to print again, page 3 not skipped: printing goes on
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '3 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1✓ 2 3 4✓ 5✓]
+     step 'Load the paper: Pages 1 to 5': Print page 1 again / Skip page 2 / Skip page 3 / Print page 4 again / Print page 5 again
+   box 'Load the paper': 'Load at least 2 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print 2 pages' | preview 'Page 2' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status '4 pages were sent to the printer.'
+## pages 2 and 3 printed: done
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '5 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ 2✓ 3✓ 4✓ 5✓
+     step 'Load the paper: Pages 1 to 5': Print page 1 again / Print page 2 again / Print page 3 again / Print page 4 again / Print page 5 again
+   box '': 'Every page was sent to the printer.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 2' | stop (hidden)
+   back quit next 'Print another file' (main) status '2 pages were sent to the printer.'
+## Print again: every page printed again, done
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '5 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ 2✓ 3✓ 4✓ 5✓
+     step 'Load the paper: Pages 1 to 5': Print page 1 again / Print page 2 again / Print page 3 again / Print page 4 again / Print page 5 again
+   box '': 'Every page was sent to the printer.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 1' | stop (hidden)
+   back quit next 'Print another file' (main) status '5 pages were sent to the printer.'
+## Print another file: the File step
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   File: open
+   back (hidden) quit (hidden) next 'Next' status ''
+## on through to Print again: done
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '5 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ 2✓ 3✓ 4✓ 5✓
+     step 'Load the paper: Pages 1 to 5': Print page 1 again / Print page 2 again / Print page 3 again / Print page 4 again / Print page 5 again
+   box '': 'Every page was sent to the printer.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 1' | stop (hidden)
+   back quit next 'Print another file' (main) status ''
+## a change after everything printed: a new job
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Layout: '5 pages on 4 sheets of paper' | 1+2 3 4 5 | both one
+     card 'Pages 1 and 2: front and back': Print page 2 on its own sheet of paper / Move pages 1 and 2 earlier (off) / Move pages 1 and 2 later / Leave out pages 1 and 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later / Leave out page 4
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later (off) / Leave out page 5
+   back quit (hidden) next 'Next' status ''
+## pages 1 and 2 and pages 4 and 5 on both sides
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Pages 1 and 2 of 5' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' (off) ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1, front' / 'Page 2, back' notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Print: front, back, page 3, front, back
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 5 steps.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3 | Load the paper: 4 | Turn the paper over: 5
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+     step 'Load the paper: Page 4, front': Skip pages 4 and 5
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## Start printing: page 1 printed, turn the paper over; copies and printer locked, Back off
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 5 steps.' | progress '1 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3 | Load the paper: 4 | Turn the paper over: 5
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+     step 'Load the paper: Page 4, front': Skip pages 4 and 5
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 1 was sent to the printer.'
+## another file: a plan of its own
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'sample.pdf' | note (hidden) ''
+   Layout: '4 pages on 4 sheets of paper' | 1 2 3 4 | both one (off)
+     card 'Page 1: one side': Put page 2 on the back / Move page 1 earlier (off) / Move page 1 later / Leave out page 1
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+   back quit (hidden) next 'Next' status ''
+## kit.pdf again: printing goes on where it stopped
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 5 steps.' | progress '1 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3 | Load the paper: 4 | Turn the paper over: 5
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+     step 'Load the paper: Page 4, front': Skip pages 4 and 5
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status '[note] Printing kit.pdf goes on where it stopped.'
+## the back and page 3 printed
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 5 steps.' | progress '3 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | Turn the paper over: 2✓ | Load the paper: 3✓ | [Load the paper: 4] | Turn the paper over: 5
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Print pages 1 and 2 again
+     step 'Load the paper: Page 3': Print page 3 again
+     step 'Load the paper: Page 4, front': Skip pages 4 and 5
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print page 4 on the front' | preview 'Page 4, front' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 3 was sent to the printer.'
+## Stop: the printer and copies can change, Back is on, printing goes on with page 4
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 5 steps.' | progress '3 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | Turn the paper over: 2✓ | Load the paper: 3✓ | [Load the paper: 4] | Turn the paper over: 5
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Print pages 1 and 2 again
+     step 'Load the paper: Page 3': Print page 3 again
+     step 'Load the paper: Page 4, front': Skip pages 4 and 5
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print page 4 on the front' | preview 'Page 4, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## page 4 printed, then its back skipped: done, the printer and copies free again without Stop
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 5 steps.' | progress '4 of 5 pages sent to the printer, 1 skipped.' | pages at 100%
+   plan: Load the paper: 1✓ | Turn the paper over: 2✓ | Load the paper: 3✓ | Load the paper: 4✓ | Turn the paper over: 5-
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Print pages 1 and 2 again
+     step 'Load the paper: Page 3': Print page 3 again
+     step 'Load the paper: Page 4, front': Print pages 4 and 5 again
+     step 'Turn the paper over: Page 5, back': Don't skip page 5
+   box '': 'Every page was sent to the printer or skipped.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 5, back' | stop (hidden)
+   back quit next 'Print another file' (main) status 'Page 4 was sent to the printer.'
+## pages 1 and 2 to print again: a new sheet of paper for both sides
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 5 steps.' | progress '2 of 5 pages sent to the printer, 1 skipped.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3✓ | Load the paper: 4✓ | Turn the paper over: 5-
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Print page 3 again
+     step 'Load the paper: Page 4, front': Print pages 4 and 5 again
+     step 'Turn the paper over: Page 5, back': Don't skip page 5
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print page 1 on the front' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status 'Page 4 was sent to the printer.'
+## page 5 not skipped: only page 5 to print, its front printed
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 5 steps.' | progress '2 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3✓ | Load the paper: 4✓ | Turn the paper over: 5
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Print page 3 again
+     step 'Load the paper: Page 4, front': Print pages 4 and 5 again
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print page 1 on the front' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status 'Page 4 was sent to the printer.'
+## the sheet of pages 1 and 2 skipped from its front: both sides
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 5 steps.' | progress '2 of 5 pages sent to the printer, 2 skipped.' | pages at 100%
+   plan: Load the paper: 1- | Turn the paper over: 2- | Load the paper: 3✓ | Load the paper: 4✓ | [Turn the paper over: 5]
+     step 'Load the paper: Page 1, front': Don't skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Don't skip pages 1 and 2
+     step 'Load the paper: Page 3': Print page 3 again
+     step 'Load the paper: Page 4, front': Print pages 4 and 5 again
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Turn the paper over': 'After page 4 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 5 on the back' | preview 'Page 5, back' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status 'Page 4 was sent to the printer.'
+## from the back's step, the whole sheet not skipped
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 5 steps.' | progress '2 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3✓ | Load the paper: 4✓ | Turn the paper over: 5
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Print page 3 again
+     step 'Load the paper: Page 4, front': Print pages 4 and 5 again
+     step 'Turn the paper over: Page 5, back': Skip page 5
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print page 1 on the front' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status 'Page 4 was sent to the printer.'
+## chest on both sides, shrunk: the front printed
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 3 steps.' | progress '1 of 3 pages sent to the printer.' | pages at 63%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 1 was sent to the printer.'
+## chest again: printing goes on, still shrunk
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 3 steps.' | progress '1 of 3 pages sent to the printer.' | pages at 63%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status '[note] Printing chest.pdf goes on where it stopped.'
+## chest opened again by hand: shrinking off, as for each file opened
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 3' previous (off) next
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / 'Page 2, back' (hidden) notice '[note] Page 1 is 11 x 8.5 in, and will print turned on its side, at exact size in the middle of the 5x7 paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (warning): 'The PDF's pages are bigger than the 5x7 paper chosen in Print settings'
+     line 'Pages 1 and 2 are 11 x 8.5 in, and page 3 is 8.5 x 11 in. Artwork that doesn't fit on the 5x7 paper will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x11 (Letter)' menu [8.5x11 (Letter) (recommended) / 210x297 mm (A4) / 8.5x14 (Legal) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups 'Print pages 1 and 2 on 8x10 and page 3 on 8.5x11 (Letter)' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (63%)'
+   back quit (hidden) next 'Next' status ''

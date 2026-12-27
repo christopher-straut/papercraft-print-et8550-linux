@@ -1,0 +1,32 @@
+font 'DejaVu Sans'
+
+=== driver-lists
+## the driver's lists can't be read
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file '' | note '[warning] Papercraft Print ET-8550 can't read which settings Epson's driver lists for the chosen printer, so the chosen settings aren't checked against the driver.'
+   File: open
+   back (hidden) (off) quit (hidden) next 'Next' (off) status ''
+   ok the note says that the settings aren't checked
+## the driver lists fewer settings
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file '' | note '[note] Papercraft Print ET-8550 can't print with these settings, which Epson's driver for the chosen printer doesn't list: Thick paper, 0.6 to 0.8 mm; Thick paper, 0.8 to 1.3 mm; 8.5x14 (Legal), borderless; Cassette 2.'
+   File: open
+   back (hidden) (off) quit (hidden) next 'Next' (off) status ''
+   ok the note names the settings left out
+## a setting the driver leaves out is chosen
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'kit.pdf' | note '[note] Papercraft Print ET-8550 can't print with these settings, which Epson's driver for the chosen printer doesn't list: Thick paper, 0.6 to 0.8 mm; Thick paper, 0.8 to 1.3 mm; 8.5x14 (Legal), borderless; Cassette 2.'
+   Settings: 'Print settings' | position 'Page 1 of 5' previous (off) next
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '8.5x14 (Legal)' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice '[note] Page 1 is 8.5 x 11 in, and will print at exact size in the middle of the 8.5x14 (Legal) paper chosen in Print settings.'
+   problem '[error] The print settings include a setting that Epson's driver for the chosen printer doesn't list: 8.5x14 (Legal), borderless. Choose another paper size, or turn off Borderless.' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## on Print with that setting
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note '[note] Papercraft Print ET-8550 can't print with these settings, which Epson's driver for the chosen printer doesn't list: Thick paper, 0.6 to 0.8 mm; Thick paper, 0.8 to 1.3 mm; 8.5x14 (Legal), borderless; Cassette 2.'
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x14 (Legal) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem '[error] Printing is disabled, because the print settings include a setting that Epson's driver for the chosen printer doesn't list: 8.5x14 (Legal), borderless. To print, go back to Print settings and choose another paper size, or turn off Borderless.'
+   print 'Start printing' (off) | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+   ok nothing can be printed with a setting the driver leaves out

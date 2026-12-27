@@ -1,0 +1,15 @@
+#!/bin/sh
+# test stand-in for lpstat: answers "-r" and "-e" from the file $PRINTERS, which has a line
+# "name|description|make and model" for each printer. Without the file, the printer system is stopped.
+case "$1" in
+-r)
+    if [ -f "$PRINTERS" ]; then echo "scheduler is running"; else echo "scheduler is not running"; fi
+    ;;
+-e)
+    if [ -f "$PRINTERS" ]; then cut -d'|' -f1 "$PRINTERS"; fi
+    ;;
+*)
+    echo "lpstat: the test stand-in has no answer to $*" >&2
+    exit 1
+    ;;
+esac

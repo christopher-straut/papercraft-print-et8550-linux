@@ -1,0 +1,6 @@
+font 'DejaVu Sans'
+
+=== opening-size
+   ~ the window opened #x# on a screen with #x# to spare
+   ~ as opened: column # wide, # problem(s)
+   ~ the longest entries chosen: column # wide, # problem(s)

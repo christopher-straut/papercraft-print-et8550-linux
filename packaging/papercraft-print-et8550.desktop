@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Papercraft Print ET-8550
+GenericName=PDF and Photo Printing
+Comment=Print PDFs and photos on the Epson ET-8550 at their true size
+Exec=papercraft-print-et8550 %F
+Icon=papercraft-print-et8550
+Terminal=false
+Categories=Graphics;
+MimeType=application/pdf;image/jpeg;image/png;image/heic;image/heif;
+Keywords=print;printer;papercraft;PDF;photo;ET-8550;

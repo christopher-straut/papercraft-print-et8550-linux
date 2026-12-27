@@ -1,0 +1,43 @@
+#!/bin/sh
+# test stand-in for lpoptions: answers "-p name" and "-p name -l" from the file $PRINTERS, which has a line
+# "name|description|make and model|lists" for each printer. The lists are the ones lpoptions prints for an
+# ET-8550 set up with Epson's driver, version 1.2.44. A printer's last field changes them: "unreadable"
+# makes "-l" fail, and codes with commas between are left out of the lists.
+if [ "$1" != "-p" ] || [ -z "$2" ]; then
+    echo "lpoptions: the test stand-in has no answer to $*" >&2
+    exit 1
+fi
+line=$(awk -F'|' -v name="$2" '$1 == name' "$PRINTERS" 2>/dev/null)
+if [ -z "$line" ]; then
+    echo "lpoptions: Unknown printer or class." >&2
+    exit 1
+fi
+description=$(printf '%s' "$line" | cut -d'|' -f2)
+model=$(printf '%s' "$line" | cut -d'|' -f3)
+lists=$(printf '%s' "$line" | cut -d'|' -f4)
+
+if [ "${3:-}" != "-l" ]; then
+    echo "copies=1 device-uri=file:///dev/null finishings=3 job-cancel-after=10800 job-hold-until=no-hold job-priority=50 job-sheets=none,none number-up=1 print-color-mode=color printer-commands=none printer-info='$description' printer-is-accepting-jobs=true printer-is-shared=false printer-is-temporary=false printer-location printer-make-and-model='$model' printer-state=3 printer-state-reasons=none printer-type=2109468"
+    exit 0
+fi
+if [ "$lists" = "unreadable" ]; then
+    echo "lpoptions: Unable to get PPD file for $2: Not Found" >&2
+    exit 1
+fi
+awk -v leftOut="$lists" '
+    BEGIN { count = split(leftOut, codes, ","); for (i = 1; i <= count; i++) gone[codes[i]] = 1 }
+    {
+        line = ""
+        for (i = 1; i <= NF; i++) {
+            code = $i
+            sub(/^\*/, "", code)
+            if (!(code in gone)) line = line (line == "" ? "" : " ") $i
+        }
+        print line
+    }' <<'END'
+MediaType/Print Quality: PLAIN_HIGH PLAIN_NORMAL *PLAIN_DRAFT LETTERHEAD_HIGH LETTERHEAD_NORMAL LETTERHEAD_DRAFT SFINE_HIGH SFINE_NORMAL PMMATT_HIGH PMMATT_NORMAL VELVET_FINE_HIGH PLATINA_HIGH PLATINA_NORMAL PLATINA_DRAFT PMPHOTO_HIGH PMPHOTO_NORMAL PSGLOS_HIGH PSGLOS_NORMAL LCPP_HIGH LCPP_NORMAL MINIPHOTO_HIGH ENV_HIGH ENV_NORMAL THICK1_HIGH THICK2_HIGH
+Ink/Color: *COLOR MONO
+Duplex/Duplex Tumble: *None DuplexNoTumble DuplexTumble
+PageSize/Media Size: A4 TA4 4X6FULL T4X6FULL 2L T2L A6 A5 A3 TA3 A3+ TA3+ B4 B5 B6 L TL INDEX5 8x10 T8x10 4X7 T4X7 Postcard TPostcard ENV10 EnvDL ENVC4P ENVC6 *Letter TLetter Legal TLegal 8K 16K
+InputSlot/Paper Source: *Auto Cassette1 Cassette2 RearPaperFeed
+END

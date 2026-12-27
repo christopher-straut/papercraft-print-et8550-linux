@@ -1,0 +1,91 @@
+font 'DejaVu Sans'
+
+=== waiting-list
+## three files at once
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'bleed-letter.pdf' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [kit.pdf / p3.jpg]
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (warning): 'Page 1 has artwork to its edges, and Borderless is off in Print settings'
+     line 'With borders, the printer leaves the outer 1/8 inch of each sheet of paper white, so artwork there will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x14 (Legal) and turn on Borderless' menu [8.5x14 (Legal), with Borderless on (recommended) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups (hidden) '' | borderless | shrink 'Turn on Shrink pages to fit the paper (97%)'
+   back quit (hidden) next 'Next' status '[note] 2 more files are on the waiting list. To open one of them now, click Waiting list at the top.'
+   ok the first file is open, and the others wait
+## three more arrive: a new file, a file that waits already, and the file on show
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'bleed-letter.pdf' | note (hidden) ''
+   waiting 'Waiting list: 3 files' | list (hidden) [kit.pdf / p3.jpg / sample.pdf]
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (warning): 'Page 1 has artwork to its edges, and Borderless is off in Print settings'
+     line 'With borders, the printer leaves the outer 1/8 inch of each sheet of paper white, so artwork there will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x14 (Legal) and turn on Borderless' menu [8.5x14 (Legal), with Borderless on (recommended) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups (hidden) '' | borderless | shrink 'Turn on Shrink pages to fit the paper (97%)'
+   back quit (hidden) next 'Next' status '[note] sample.pdf was added to the waiting list. To open it now, click Waiting list at the top.'
+   ok the file on show stays, and only the new file joins the list
+## printed, with files waiting
+   trail '✓ File › Layout › ✓ Print settings › ● Print' | file 'bleed-letter.pdf' | note (hidden) ''
+   waiting 'Waiting list: 3 files' | list (hidden) [kit.pdf / p3.jpg / sample.pdf]
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '1 of 1 page sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓
+     step 'Load the paper: Page 1': Print page 1 again (hidden)
+   box '': 'Every page was sent to the printer.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 1' | stop (hidden)
+   back quit next 'Print the next file' (main) status 'Page 1 was sent to the printer.'
+   ok the button goes on to the next file
+## the next file
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [p3.jpg / sample.pdf]
+   Layout: '5 pages on 5 sheets of paper' | 1 2 3 4 5 | both one (off)
+     card 'Page 1: one side': Put page 2 on the back / Move page 1 earlier (off) / Move page 1 later / Leave out page 1
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Put page 5 on the back / Move page 4 earlier / Move page 4 later / Leave out page 4
+     card 'Page 5: one side': Move page 5 earlier / Move page 5 later (off) / Leave out page 5
+   back quit (hidden) next 'Next' status ''
+   ok the first file on the list is open, and off the list
+## File, with the list
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file 'kit.pdf' | note (hidden) ''
+   waiting (hidden) 'Waiting list: 2 files' | list [p3.jpg / sample.pdf]
+   File: open
+   back (hidden) quit (hidden) next 'Next' status ''
+   ok a file is taken off the list
+## a file arrives while File is on show
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'sample.pdf' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [p3.jpg / kit.pdf]
+   Layout: '4 pages on 4 sheets of paper' | 1 2 3 4 | both one (off)
+     card 'Page 1: one side': Put page 2 on the back / Move page 1 earlier (off) / Move page 1 later / Leave out page 1
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+   back quit (hidden) next 'Next' status '[note] kit.pdf is now on the waiting list.'
+   ok the file opens right away, and the file left waits after the others
+## a file opened from the list
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'p3.jpg' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [kit.pdf / sample.pdf]
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 shrink 0 (off) (hidden) tip ''
+   captions 'Photo' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status '[note] sample.pdf is now on the waiting list.'
+   ok the file left waits again
+   ok the button at the top lists the files that wait
+## a file opened from the button at the top
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'sample.pdf' | note (hidden) ''
+   waiting 'Waiting list: 2 files' | list (hidden) [kit.pdf / p3.jpg]
+   Layout: '3 pages on 3 sheets of paper' | 2 3 4 | left out: 1 | both one (off)
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier (off) / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+     left out 'Page 1': Put page 1 back
+   back quit (hidden) next 'Next' status '[note] p3.jpg is now on the waiting list.'
+   ok the file picked is open, and the file left waits
+   ok the file is as it was left, with its page left out
+   ok with every file taken off, the list is empty and gone

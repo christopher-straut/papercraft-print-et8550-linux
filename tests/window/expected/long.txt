@@ -1,0 +1,23 @@
+font 'DejaVu Sans'
+
+=== long
+## a page 30 inches long
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'long.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (error): 'Page 1 is too long to print at its true size'
+     line 'Page 1 is 8.5 x 30 in, and pages longer than 24 inches print only with Shrink pages to fit the paper turned on.'
+     heading 'Ways to print all the artwork:' | size (hidden) '' menu [] | groups (hidden) '' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (37%)'
+   back quit (hidden) next 'Next' status ''
+## shrinking on
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'long.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 1 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice '[note] Page 1 is 8.5 x 30 in, and will print at 37% of its size in the middle of the 8.5x11 (Letter) paper chosen in Print settings.'
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''

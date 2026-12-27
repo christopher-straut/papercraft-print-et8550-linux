@@ -1,0 +1,167 @@
+font 'DejaVu Sans'
+
+=== advice
+## chest.pdf on 5x7, every page
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 3' previous (off) next
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice '[note] Page 1 is 11 x 8.5 in, and will print turned on its side, at exact size in the middle of the 5x7 paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (warning): 'The PDF's pages are bigger than the 5x7 paper chosen in Print settings'
+     line 'Pages 1 and 2 are 11 x 8.5 in, and page 3 is 8.5 x 11 in. Artwork that doesn't fit on the 5x7 paper will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x11 (Letter)' menu [8.5x11 (Letter) (recommended) / 210x297 mm (A4) / 8.5x14 (Legal) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups 'Print pages 1 and 2 on 8x10 and page 3 on 8.5x11 (Letter)' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (63%)'
+   back quit (hidden) next 'Next' status ''
+## page 2 left out: the advice covers pages 1 and 3
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 3' previous (off) next
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice '[note] Page 1 is 11 x 8.5 in, and will print turned on its side, at exact size in the middle of the 5x7 paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (warning): 'Pages 1 and 3 are bigger than the 5x7 paper chosen in Print settings'
+     line 'Page 1 is 11 x 8.5 in, and page 3 is 8.5 x 11 in. Artwork that doesn't fit on the 5x7 paper will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x11 (Letter)' menu [8.5x11 (Letter) (recommended) / 210x297 mm (A4) / 8.5x14 (Legal) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups 'Print page 1 on 8x10 and page 3 on 8.5x11 (Letter)' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (63%)'
+   back quit (hidden) next 'Next' status ''
+   question: 'Some artwork on pages 1 and 3 is outside the area the printer can reach, and will be cut off.'
+## Start printing, then Cancel at the question about artwork cut off: nothing printed, nothing locked
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 2 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 3]
+     step 'Load the paper: Pages 1 and 3': Skip page 1 / Skip page 3
+   box 'Load the paper': 'Load at least 2 blank sheets of 5x7 paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status 'Nothing was printed.'
+## shrinking on
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 3' previous (off) next
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 1 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice '[note] Every page of the PDF will print at 63% of its size. Page 1 is 11 x 8.5 in, and will print turned on its side in the middle of the 5x7 paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## shrinking on, page 3
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 3 of 3' previous next (off)
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 1 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 3' / '' (hidden) notice '[note] Every page of the PDF will print at 63% of its size. Page 3 is 8.5 x 11 in, and will print in the middle of the 5x7 paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## pages 1 and 2 skipped
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '0 of 3 pages sent to the printer, 2 skipped.' | pages at 63%
+   plan: [Load the paper: 1- 2- 3]
+     step 'Load the paper: Pages 1 to 3': Don't skip page 1 / Don't skip page 2 / Skip page 3
+   box 'Load the paper': 'Load a blank sheet of 5x7 paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 3' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## page 3 printed shrunk
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '1 of 3 pages sent to the printer, 2 skipped.' | pages at 63%
+   plan: Load the paper: 1- 2- 3✓
+     step 'Load the paper: Pages 1 to 3': Don't skip page 1 / Don't skip page 2 / Print page 3 again
+   box '': 'Every page was sent to the printer or skipped.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 3' | stop (hidden)
+   back quit next 'Print another file' (main) status 'Page 3 was sent to the printer.'
+## Letter: every page fits, shrinking off and greyed out
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 3' previous (off) next
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## 5x7 again: shrinking available again, off
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 3' previous (off) next
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice '[note] Page 1 is 11 x 8.5 in, and will print turned on its side, at exact size in the middle of the 5x7 paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (warning): 'The PDF's pages are bigger than the 5x7 paper chosen in Print settings'
+     line 'Pages 1 and 2 are 11 x 8.5 in, and page 3 is 8.5 x 11 in. Artwork that doesn't fit on the 5x7 paper will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x11 (Letter)' menu [8.5x11 (Letter) (recommended) / 210x297 mm (A4) / 8.5x14 (Legal) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups 'Print pages 1 and 2 on 8x10 and page 3 on 8.5x11 (Letter)' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (63%)'
+   back quit (hidden) next 'Next' status ''
+## both sides on 5x7
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'chest.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Pages 1 and 2 of 3' previous (off) next
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' (off) ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1, front' / 'Page 2, back' notice '[note] Page 1 is 11 x 8.5 in, and will print turned on its side, at exact size in the middle of the 5x7 paper chosen in Print settings.
+[note] Page 2 is 11 x 8.5 in, and will print turned on its side, at exact size in the middle of the 5x7 paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (warning): 'The PDF's pages are bigger than the 5x7 paper chosen in Print settings'
+     line 'Pages 1 and 2 are 11 x 8.5 in, and page 3 is 8.5 x 11 in. Artwork that doesn't fit on the 5x7 paper will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 8.5x11 (Letter)' menu [8.5x11 (Letter) (recommended) / 210x297 mm (A4) / 8.5x14 (Legal) / 12x12 / 11x14 / 11x17 (Tabloid) / 297x420 mm (A3) / 13x19 (Super B)] | groups 'Print pages 1 and 2 on 8x10 and page 3 on 8.5x11 (Letter)' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (63%)'
+   back quit (hidden) next 'Next' status ''
+## Print: done before, with pages 1 and 2 skipped
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 3 steps.' | progress (hidden) '0 of 3 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+   box 'Load the paper': 'Load a blank sheet of 5x7 paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## Print again: everything to print again, the front printed: turn the paper over
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 3 steps.' | progress '1 of 3 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 1 was sent to the printer.'
+## Stop: the printer and copies can change
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 3 steps.' | progress '1 of 3 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## 2 copies: the sheet of paper starts again from its front, 2 sheets to load
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 2 | 'Printing takes 3 steps.' | progress (hidden) '0 of 3 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+   box 'Load the paper': 'Load at least 2 blank sheets of 5x7 paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## 2 fronts printed: turn the paper over, both sheets
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'chest.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 2 (off) | 'Printing takes 3 steps.' | progress '1 of 3 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3': Skip page 3
+   box 'Turn the paper over': 'After the 2 copies of page 1 have finished printing, put the 2 sheets of paper back in the rear paper feed, with the blank sides facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print 2 copies of page 2 on the back' | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status '2 copies of page 1 were sent to the printer.'
+## a photo: no shrinking
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'p3.jpg' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Satin 72 lb, 5x7' paper 'Epson Premium Semigloss, high' size '5x7' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 shrink 0 (off) (hidden) tip ''
+   captions 'Photo' / 'Page 2, back' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''

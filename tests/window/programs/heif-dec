@@ -1,0 +1,5 @@
+#!/bin/sh
+# test stand-in for heif-dec: there for the app to find, so the window shows the same with and without
+# libheif-examples installed. No step opens a HEIC photo.
+echo "heif-dec: the test stand-in opens no photo" >&2
+exit 1

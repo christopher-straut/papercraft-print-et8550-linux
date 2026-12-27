@@ -1,0 +1,92 @@
+font 'DejaVu Sans'
+
+=== profile-actions
+   window, as opened:
+     list: Luster 72 lb, 8.5x11 (Letter) | Matte 66 lb, 8.5x11 (Letter) | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Plain, 8.5x11 (Letter)
+     chosen 'Matte 66 lb, 8.5x11 (Letter)', name 'Matte 66 lb, 8.5x11 (Letter)', paper 'Epson Matte, high'
+     line '' (hidden), Save off, Delete on
+   window, Matte's paper type changed:
+     list: Luster 72 lb, 8.5x11 (Letter) | Matte 66 lb, 8.5x11 (Letter) [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Plain, 8.5x11 (Letter)
+     chosen 'Matte 66 lb, 8.5x11 (Letter)', name 'Matte 66 lb, 8.5x11 (Letter)', paper 'Epson Premium Glossy, high'
+     line 'Not saved yet: 1 changed profile.', Save on, Delete on
+   window, Matte renamed:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Plain, 8.5x11 (Letter)
+     chosen 'My matte', name 'My matte', paper 'Epson Premium Glossy, high'
+     line 'Not saved yet: 1 changed profile.', Save on, Delete on
+     the name is ready to type over: 1
+   window, after New and Duplicate:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Plain, 8.5x11 (Letter) | Own one [(new)] | Satin 72 lb, 4x6 (copy) [(new)]
+     chosen 'Satin 72 lb, 4x6 (copy)', name 'Satin 72 lb, 4x6 (copy)', paper 'Epson Premium Semigloss, high'
+     line 'Not saved yet: 2 new profiles and 1 changed profile.', Save on, Delete on
+   window, Plain deleted:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Own one [(new)] | Satin 72 lb, 4x6 (copy) [(new)]
+     chosen 'Own one', name 'Own one', paper 'Epson Matte, high'
+     line 'Not saved yet: 2 new profiles, 1 changed profile and 1 deleted profile.', Save on, Delete on
+   window, a name used twice:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | MY MATTE [(new)] | Satin 72 lb, 4x6 (copy) [(new)]
+     chosen 'MY MATTE', name 'MY MATTE', paper 'Epson Matte, high'
+     line '[error] The profiles can't be saved: 2 profiles are named “MY MATTE”. Give each profile a unique name.', Save off, Delete on
+   window, a name used three times:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | MY MATTE [(new)] | my matte [(new)]
+     chosen 'my matte', name 'my matte', paper 'Epson Premium Semigloss, high'
+     line '[error] The profiles can't be saved: 3 profiles are named “my matte”. Give each profile a unique name.', Save off, Delete on
+   window, the first profile with that name chosen:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | MY MATTE [(new)] | my matte [(new)]
+     chosen 'My matte', name 'My matte', paper 'Epson Premium Glossy, high'
+     line '[error] The profiles can't be saved: 3 profiles are named “My matte”. Give each profile a unique name.', Save off, Delete on
+   window, no name:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 |  [(new)] | my matte [(new)]
+     chosen '', name '', paper 'Epson Matte, high'
+     line '[error] The profiles can't be saved: 1 profile has no name. Give every profile a name.', Save off, Delete on
+   window, two without a name:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 |  [(new)] |  [(new)]
+     chosen '', name '', paper 'Epson Premium Semigloss, high'
+     line '[error] The profiles can't be saved: 2 profiles have no name. Give every profile a name.', Save off, Delete on
+   window, after Cancel, then Keep editing:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte [(changed)] | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Own one [(new)] | Satin 72 lb, 4x6 (copy) [(new)]
+     chosen 'Own one', name 'Own one', paper 'Epson Matte, high'
+     line 'Not saved yet: 2 new profiles, 1 changed profile and 1 deleted profile.', Save on, Delete on
+   after Save:
+     'Luster 72 lb, 8.5x11 (Letter)' built-in 'luster-72-letter' edited 0 paper PSGLOS_HIGH size Letter
+     'My matte' built-in 'matte-66-letter' edited 1 paper PMPHOTO_HIGH size Letter
+     'Thin Glossy 30 lb, 8.5x11 (Letter)' built-in 'thin-glossy-30-letter' edited 0 paper LCPP_HIGH size Letter
+     'Satin 72 lb, 8x10' built-in 'satin-72-8x10' edited 0 paper PSGLOS_HIGH size 8x10
+     'Satin 72 lb, 5x7' built-in 'satin-72-5x7' edited 0 paper PSGLOS_HIGH size 2L
+     'Satin 72 lb, 4x6' built-in 'satin-72-4x6' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     'Luster 66 lb, 4x6' built-in 'luster-66-4x6' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     'Own one' built-in '' edited 0 paper PMMATT_HIGH size Letter
+     'Satin 72 lb, 4x6 (copy)' built-in '' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     deleted built-ins: [plain-letter], chosen 1, main list 'Custom settings'
+   window, opened again:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Own one | Satin 72 lb, 4x6 (copy)
+     chosen 'My matte', name 'My matte', paper 'Epson Premium Glossy, high'
+     line '' (hidden), Save off, Delete on
+   Cancel with nothing changed closed the window: 1
+   after a rename, Cancel, then Discard changes:
+     'Luster 72 lb, 8.5x11 (Letter)' built-in 'luster-72-letter' edited 0 paper PSGLOS_HIGH size Letter
+     'My matte' built-in 'matte-66-letter' edited 1 paper PMPHOTO_HIGH size Letter
+     'Thin Glossy 30 lb, 8.5x11 (Letter)' built-in 'thin-glossy-30-letter' edited 0 paper LCPP_HIGH size Letter
+     'Satin 72 lb, 8x10' built-in 'satin-72-8x10' edited 0 paper PSGLOS_HIGH size 8x10
+     'Satin 72 lb, 5x7' built-in 'satin-72-5x7' edited 0 paper PSGLOS_HIGH size 2L
+     'Satin 72 lb, 4x6' built-in 'satin-72-4x6' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     'Luster 66 lb, 4x6' built-in 'luster-66-4x6' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     'Own one' built-in '' edited 0 paper PMMATT_HIGH size Letter
+     'Satin 72 lb, 4x6 (copy)' built-in '' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     deleted built-ins: [plain-letter], chosen 1, main list 'Custom settings'
+   window, New from print settings in grayscale:
+     list: Luster 72 lb, 8.5x11 (Letter) | My matte | Thin Glossy 30 lb, 8.5x11 (Letter) | Satin 72 lb, 8x10 | Satin 72 lb, 5x7 | Satin 72 lb, 4x6 | Luster 66 lb, 4x6 | Own one | Satin 72 lb, 4x6 (copy) | From print settings [(new)]
+     chosen 'From print settings', name 'From print settings', paper 'Epson Matte, high'
+     line 'Not saved yet: 1 new profile.', Save on, Delete on
+     ink of the new profile: Grayscale
+   after saving a profile made from the print settings:
+     'Luster 72 lb, 8.5x11 (Letter)' built-in 'luster-72-letter' edited 0 paper PSGLOS_HIGH size Letter
+     'My matte' built-in 'matte-66-letter' edited 1 paper PMPHOTO_HIGH size Letter
+     'Thin Glossy 30 lb, 8.5x11 (Letter)' built-in 'thin-glossy-30-letter' edited 0 paper LCPP_HIGH size Letter
+     'Satin 72 lb, 8x10' built-in 'satin-72-8x10' edited 0 paper PSGLOS_HIGH size 8x10
+     'Satin 72 lb, 5x7' built-in 'satin-72-5x7' edited 0 paper PSGLOS_HIGH size 2L
+     'Satin 72 lb, 4x6' built-in 'satin-72-4x6' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     'Luster 66 lb, 4x6' built-in 'luster-66-4x6' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     'Own one' built-in '' edited 0 paper PMMATT_HIGH size Letter
+     'Satin 72 lb, 4x6 (copy)' built-in '' edited 0 paper PSGLOS_HIGH size 4X6FULL
+     'From print settings' built-in '' edited 0 paper PMMATT_HIGH size Letter
+     deleted built-ins: [plain-letter], chosen 1, main list 'Custom settings'

@@ -1,0 +1,35 @@
+font 'DejaVu Sans'
+
+=== printer-added
+## one ET-8550
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+   ok with the same printers found again, a menu that is open stays open
+## a second ET-8550 was set up
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+   ok both are on the list, and the first printer found is still chosen
+   ok the person picks the other printer
+## the printer picked is gone
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Skip page 1 / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 5 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+   ok the printer left is used
+   ok the printer picked is back, and chosen again

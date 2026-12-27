@@ -1,0 +1,62 @@
+font 'DejaVu Sans'
+
+=== both
+## sample.pdf opened: Layout
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'sample.pdf' | note (hidden) ''
+   Layout: '4 pages on 4 sheets of paper' | 1 2 3 4 | both one (off)
+     card 'Page 1: one side': Put page 2 on the back / Move page 1 earlier (off) / Move page 1 later / Leave out page 1
+     card 'Page 2: one side': Put page 3 on the back / Move page 2 earlier / Move page 2 later / Leave out page 2
+     card 'Page 3: one side': Put page 4 on the back / Move page 3 earlier / Move page 3 later / Leave out page 3
+     card 'Page 4: one side': Move page 4 earlier / Move page 4 later (off) / Leave out page 4
+   back quit (hidden) next 'Next' status ''
+## every page on both sides
+   trail '✓ File › ● Layout › ○ Print settings › ○ Print' | file 'sample.pdf' | note (hidden) ''
+   Layout: '4 pages on 2 sheets of paper' | 1+2 3+4 | both (off) one
+     card 'Pages 1 and 2: front and back': Print page 2 on its own sheet of paper / Move pages 1 and 2 earlier (off) / Move pages 1 and 2 later / Leave out pages 1 and 2
+     card 'Pages 3 and 4: front and back': Print page 4 on its own sheet of paper / Move pages 3 and 4 earlier / Move pages 3 and 4 later (off) / Leave out pages 3 and 4
+   back quit (hidden) next 'Next' status ''
+## Print settings
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'sample.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Pages 1 and 2 of 4' previous (off) next
+   profile 'Matte 66 lb, 8.5x11 (Letter)' paper 'Epson Matte, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' (off) ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1, front' / 'Page 2, back' notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Print, before printing
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'sample.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 4 steps.' | progress (hidden) '0 of 4 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Turn the paper over: 2 | Load the paper: 3 | Turn the paper over: 4
+     step 'Load the paper: Page 1, front': Skip pages 1 and 2
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1, front' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## front printed
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'sample.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 4 steps.' | progress '1 of 4 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | [Turn the paper over: 2] | Load the paper: 3 | Turn the paper over: 4
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Skip page 2
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+   box 'Turn the paper over': 'After page 1 has finished printing, put the paper back in the rear paper feed, with the blank side facing you. The edge that went in first goes in first again.'
+   problem (hidden) ''
+   print 'Print page 2 on the back' | preview 'Page 2, back' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 1 was sent to the printer.'
+## back printed
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'sample.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 4 steps.' | progress '2 of 4 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | Turn the paper over: 2✓ | [Load the paper: 3] | Turn the paper over: 4
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Print pages 1 and 2 again
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print page 3 on the front' | preview 'Page 3, front' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 2 was sent to the printer.'

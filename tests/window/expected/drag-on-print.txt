@@ -1,0 +1,5 @@
+font 'DejaVu Sans'
+
+=== drag-on-print
+   ok the drag on Print chose another part of the photo
+   ok the preview shows the part that prints

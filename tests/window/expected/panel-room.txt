@@ -1,0 +1,7 @@
+font 'DejaVu Sans'
+
+=== panel-room
+   ~ chest on #x#, one cause: the window needs # high (panel shown, # high)
+   ~ chest on Letter, no panel: the window needs # high (panel hidden, # high)
+   ~ an # x # page and a Letter page to its edges, on Letter: two causes: the window needs # high (panel shown, # high)
+   ~ a page # inches long: the error: the window needs # high (panel shown, # high)

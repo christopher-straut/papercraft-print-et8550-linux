@@ -1,0 +1,38 @@
+.TH PAPERCRAFT-PRINT-ET8550 1 "December 2026" "papercraft-print-et8550 1.0.0" "User Commands"
+.SH NAME
+papercraft-print-et8550 \- print PDFs and photos on the Epson ET-8550 at their true size
+.SH SYNOPSIS
+.B papercraft-print-et8550
+.RI [ file ...]
+.br
+.B papercraft-print-et8550
+.BR \-\-help " | " \-\-version
+.SH DESCRIPTION
+.B papercraft-print-et8550
+opens a window for printing PDFs and photos (JPG, PNG and HEIC) on an Epson
+ET-8550 set up with Epson's Linux driver, epson-inkjet-printer-escpr2.
+The app prints PDFs at their true size, on one side or both, and keeps the
+print settings for each paper in profiles.
+.PP
+When one
+.I file
+is given, the app opens that file. When several are given, the app opens the
+first and puts the others on its waiting list, to print one after another.
+.PP
+Only one copy of the app runs for each user. Started again while its window
+is open, the app hands the files to that window and exits.
+.SH OPTIONS
+.TP
+.BR \-h ", " \-\-help
+Print how to start the app, and exit.
+.TP
+.BR \-v ", " \-\-version
+Print the app's version, and exit.
+.SH FILES
+.TP
+.I ~/.config/papercraft-print-et8550/profiles.json
+The profiles and the other settings the app remembers.
+.SH SEE ALSO
+.BR lp (1),
+.BR lpstat (1),
+.BR lpoptions (1)

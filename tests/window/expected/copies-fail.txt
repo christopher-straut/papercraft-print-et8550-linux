@@ -1,0 +1,14 @@
+font 'DejaVu Sans'
+
+=== copies-fail
+## 2 of the 15 copies after page 1 not sent
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 3 (off) | 'Printing takes 1 step.' | progress '1 of 5 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1✓ 2 3 4 5]
+     step 'Load the paper: Pages 1 to 5': Print page 1 again / Skip page 2 / Skip page 3 / Skip page 4 / Skip page 5
+   box 'Load the paper': 'Load at least 11 blank sheets of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print 4 pages, 3 copies of each' | preview 'Page 2' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status '[error] 1 of 3 copies of page 2 was sent to the printer, then printing stopped. lp: the test stand-in refuses this copy'
+   ok page 1 is printed, and 2 copies of page 2 are left
+   ok 15 copies sent in all

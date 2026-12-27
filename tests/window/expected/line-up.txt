@@ -1,0 +1,125 @@
+font 'DejaVu Sans'
+
+=== line-up
+   no file open, menu: Line up fronts and backs… | About Papercraft Print ET-8550
+   about: Papercraft Print ET-8550 | Version 1.0.0 / Epson's driver: version 1.2.44 /  / Papercraft Print ET-8550 is an independent project. It is not affiliated with, endorsed by, or supported by Epson. EPSON is a registered trademark of Seiko Epson Corporation. /  / MIT license
+   papers: Plain paper, Epson Matte, Epson Photo Quality Ink Jet, Epson Ultra Glossy, Epson Premium Glossy, Epson Premium Semigloss, Photo Paper Glossy, Thick paper, 0.6 to 0.8 mm, Thick paper, 0.8 to 1.3 mm; 11 sizes
+## opened
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '' '', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.2 mm | use A 0.0 mm, B 0.0 mm
+   
+   status ''
+## fronts sent
+   paper 'Plain paper', '8.5x11 (Letter)' (off) | sheets 3 (off) | 'Print 3 fronts' 'Print 3 backs' | check front (off) back (off)
+   Sheet 1: '' '', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.2 mm | use A 0.0 mm, B 0.0 mm
+   
+   status 'The fronts were sent to the printer. When they have finished printing, go to step 2.'
+## backs sent
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '' '', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.2 mm | use A 0.0 mm, B 0.0 mm
+   
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## the sheets agree
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '+0.5' '0', Sheet 2: '0.6' '0.0', Sheet 3: '.7' '0,0' | tolerance 0.2 mm | use A 0.6 mm, B 0.0 mm
+   [note] Side to side: The app can fix this. On your sheets, the back is 0.5 to 0.7 mm too far to one side. The app will move it by 0.6 mm. It should then be no more than about 0.1 mm off, the thickness of a sheet of paper.
+   [note] Up and down: Already lined up. The app doesn't need to move the back.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## one odd sheet
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '0.5' '0', Sheet 2: '1.6' '0', Sheet 3: '0.6' '0' | tolerance 0.2 mm | use A 0.6 mm, B 0.0 mm
+   [warning] Side to side: The app can fix this for most sheets. Most of your numbers are close to +0.6, but you typed +1.6 for sheet 2. Look at sheet 2 again, in case that was a mistake. If +1.6 is right, some of your prints may still be up to 1.0 mm off, and the rest should be close enough.
+   [note] Up and down: Already lined up. The app doesn't need to move the back.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## the real sheets of 2026-12-23
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '.4' '.3', Sheet 2: '.5' '.1', Sheet 3: '.8' '.1' | tolerance 0.2 mm | use A 0.6 mm, B 0.2 mm
+   [note] Side to side: The app can fix this. On your sheets, the back is 0.4 to 0.8 mm too far to one side. The app will move it by 0.6 mm. It should then be no more than about 0.2 mm off, which counts as close enough.
+   [note] Up and down: The app can fix this. On your sheets, the back is 0.1 to 0.3 mm too high. The app will move it by 0.2 mm. It should then be no more than about 0.1 mm off, the thickness of a sheet of paper.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## all over the place, and differing
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '-0.7' '1.0', Sheet 2: '0.4' '1.5', Sheet 3: '0' '2.0' | tolerance 0.2 mm | use A 0.0 mm, B 1.5 mm
+   [warning] Side to side: The app can't fix this. The back is in a very different place on each sheet, so there is no single amount the app can move it by.
+   [warning] Up and down: The app can make this better, but not perfect. On your sheets, the back is 1.0 to 2.0 mm too high. The app will move it by 1.5 mm. It may then still be up to 0.5 mm off.
+   [warning] This can happen when the paper is loaded a little differently each time. Tap the stack on a table until the edges are even, flatten any curled sheets, and slide the paper guides in until they touch the paper. Then print new test sheets. If they differ just as much, the cause is mechanical variation in the printer, which the app can't correct.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## five sheets, both all over the place
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 5 | 'Print 5 fronts' 'Print 5 backs' (off) | check front back (off)
+   Sheet 1: '-0.7' '1.0', Sheet 2: '0.4' '-1.5', Sheet 3: '0' '2.0', Sheet 4: '1.2' '0.1', Sheet 5: '-1.4' '-0.6' | tolerance 0.2 mm | use A 0.0 mm, B 0.0 mm
+   [warning] Side to side: The app can't fix this. The back is in a very different place on each sheet, so there is no single amount the app can move it by.
+   [warning] Up and down: The app can't fix this. The back is in a very different place on each sheet, so there is no single amount the app can move it by.
+   [warning] This can happen when the paper is loaded a little differently each time. Tap the stack on a table until the edges are even, flatten any curled sheets, and slide the paper guides in until they touch the paper. Then print new test sheets. If they differ just as much, the cause is mechanical variation in the printer, which the app can't correct.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+   ~ the window with # sheets: # x #
+## a tolerance of 0.5 mm
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '-0.7' '1.0', Sheet 2: '0.4' '1.5', Sheet 3: '0' '2.0' | tolerance 0.5 mm | use A 0.0 mm, B 1.5 mm
+   [warning] Side to side: The app can't fix this. The back is in a very different place on each sheet, so there is no single amount the app can move it by.
+   [warning] This can happen when the paper is loaded a little differently each time. Tap the stack on a table until the edges are even, flatten any curled sheets, and slide the paper guides in until they touch the paper. Then print new test sheets. If they differ just as much, the cause is mechanical variation in the printer, which the app can't correct.
+   [note] Up and down: The app can fix this. On your sheets, the back is 1.0 to 2.0 mm too high. The app will move it by 1.5 mm. It should then be no more than about 0.5 mm off, which counts as close enough.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## the person's own number stays when the tolerance changes
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '-0.7' '1.0', Sheet 2: '0.4' '1.5', Sheet 3: '0' '2.0' | tolerance 0.6 mm | use A -0.1 mm, B 1.4 mm
+   [note] Side to side: The app can fix this. On your sheets, the back is up to 0.7 mm off. The app will move it by 0.1 mm. It should then be no more than about 0.6 mm off, which counts as close enough.
+   [note] Up and down: The app can fix this. On your sheets, the back is 1.0 to 2.0 mm too high. The app will move it by 1.5 mm. It should then be no more than about 0.5 mm off, which counts as close enough.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## one sheet of 3 read
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '-0.7' '0.3', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.6 mm | use A -0.7 mm, B 0.3 mm
+   [note] Side to side: Now type the numbers for the other sheets.
+   [note] Up and down: Now type the numbers for the other sheets.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+## one sheet read
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 1 | 'Print the front' 'Print the back' (off) | check front back (off)
+   Sheet 1: '-0.7' '0.3' | tolerance 0.6 mm | use A -0.7 mm, B 0.3 mm
+   [note] Side to side: The back is 0.7 mm too far to one side on this sheet. The app will move it into place, but the next sheet could be different. To be sure, print 3 test sheets.
+   [note] Up and down: The back is 0.3 mm too high on this sheet. The app will move it into place, but the next sheet could be different. To be sure, print 3 test sheets.
+   status 'The backs were sent to the printer. When they have finished printing, go to step 3.'
+   backs: Wait until the front is printed. Then put the same sheet back in the rear paper feed, with the blank side facing you. The words at the top of the sheet show which edge goes in first.
+   check: Print one more sheet, front and back, the same way as before. Hold it up to a window or a lamp. The crosses in the corners of the front and the back should line up. If they do, click Save. The app will then do this for all your two-sided prints, except on thick paper.
+## check front sent
+   paper 'Plain paper', '8.5x11 (Letter)' (off) | sheets 3 (off) | 'Print 3 fronts' (off) 'Print 3 backs' (off) | check front back
+   Sheet 1: '-0.7' '0.3', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.6 mm | use A -0.7 mm, B 0.3 mm
+   [note] Side to side: Now type the numbers for the other sheets.
+   [note] Up and down: Now type the numbers for the other sheets.
+   status 'The front was sent to the printer. When it has finished printing, put the sheet back in the same way as before, and print the back.'
+## check back sent
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '-0.7' '0.3', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.6 mm | use A -0.7 mm, B 0.3 mm
+   [note] Side to side: Now type the numbers for the other sheets.
+   [note] Up and down: Now type the numbers for the other sheets.
+   status 'The back was sent to the printer. When it has finished printing, hold the sheet up to a window or a lamp.'
+   saved: RearPaperFeed -7 and 3; tolerance 6
+   Layout, menu: Line up fronts and backs… | About Papercraft Print ET-8550
+   Print settings, menu: Line up fronts and backs… | About Papercraft Print ET-8550
+## opened again
+   paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)
+   Sheet 1: '' '', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.6 mm | use A -0.7 mm, B 0.3 mm
+   
+   status ''
+## thick paper, with numbers of its own
+   paper 'Thick paper, 0.6 to 0.8 mm', '4x6' (off) | sheets 3 (off) | 'Print 3 fronts' 'Print 3 backs' | check front (off) back (off)
+   Sheet 1: '' '', Sheet 2: '' '', Sheet 3: '' '' | tolerance 0.6 mm | use A 0.0 mm, B 0.0 mm
+   
+   status 'The fronts were sent to the printer. When they have finished printing, go to step 2.'
+   fronts: Print first. When the printer asks for paper, put 3 blank sheets of 4x6 paper, one at a time, in the rear paper feed slot, printable side up.
+   backs: Wait until all 3 fronts are printed, then print the backs. When the printer asks for paper, put the same sheets in the rear paper feed slot, one at a time, with the blank sides facing up. The words at the top of each sheet show which edge goes in first.
+   check: Print one more sheet, front and back, the same way as before. Hold it up to a window or a lamp. The crosses in the corners of the front and the back should line up. If they do, click Save. The app will then do this for all your two-sided prints on thick paper.
+   after Cancel: RearPaperFeed -7 and 3; tolerance 6
+   Print, menu: Line up fronts and backs… | About Papercraft Print ET-8550
+   between a front and its back, menu: Line up fronts and backs… (off: You can do this when no print is under way.) | About Papercraft Print ET-8550
+## both sides printed
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'kit.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' (off) copies 1 (off) | 'Printing takes 5 steps.' | progress '2 of 5 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | Turn the paper over: 2✓ | [Load the paper: 3] | Turn the paper over: 4 | Load the paper: 5
+     step 'Load the paper: Page 1, front': Print pages 1 and 2 again
+     step 'Turn the paper over: Page 2, back': Print pages 1 and 2 again
+     step 'Load the paper: Page 3, front': Skip pages 3 and 4
+     step 'Turn the paper over: Page 4, back': Skip page 4
+     step 'Load the paper: Page 5': Skip page 5
+   box 'Load the paper': 'Load a blank sheet of 8.5x11 (Letter) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Print page 3 on the front' | preview 'Page 3, front' | stop
+   back (off) quit (hidden) next 'Next' (hidden) status 'Page 2 was sent to the printer.'

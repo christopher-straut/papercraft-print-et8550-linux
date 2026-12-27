@@ -1,0 +1,30 @@
+font 'DejaVu Sans'
+
+=== thick
+## thick paper
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'low.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 2' previous (off) next
+   profile 'Custom settings' paper 'Thick paper, 0.6 to 0.8 mm' size '8.5x11 (Letter)' borderless 0 (off) source 'Rear paper feed slot' (off) ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Print: thick paper goes in one sheet at a time
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'low.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 2 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1 2]
+     step 'Load the paper: Pages 1 and 2': Skip page 1 / Skip page 2
+   box 'Load the paper': 'Print first. When the printer asks for paper, put 2 blank sheets of 8.5x11 (Letter) paper, one at a time, in the rear paper feed slot, printable side up.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## Matte chosen again
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'low.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 2' previous (off) next
+   profile 'Matte 66 lb, 8.5x11 (Letter)' paper 'Epson Matte, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''

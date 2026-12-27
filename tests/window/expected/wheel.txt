@@ -1,0 +1,5 @@
+font 'DejaVu Sans'
+
+=== wheel
+   ok the settings stay as they were
+   ok the column scrolls: 0 of 0

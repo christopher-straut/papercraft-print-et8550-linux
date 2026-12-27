@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata, which software centers such as Discover read. -->
+<component type="desktop-application">
+  <id>io.github.christopher_straut.papercraft-print-et8550</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Papercraft Print ET-8550</name>
+  <developer id="io.github.christopher_straut">
+    <name>Christopher Straut</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <url type="homepage">https://github.com/christopher-straut/papercraft-print-et8550-linux</url>
+  <summary>Print PDFs and photos on the Epson ET-8550 at their true size</summary>
+  <description>
+    <p>
+      Papercraft Print ET-8550 prints PDFs and photos on the Epson ET-8550
+      exactly as designed: PDFs at their true size, on one side or both, and
+      as sharp as Epson's Linux driver allows. The app remembers the print
+      settings for each paper you use.
+    </p>
+    <p>
+      The app needs Epson's Linux driver, epson-inkjet-printer-escpr2,
+      available separately from Epson, and the printer added with that
+      driver.
+    </p>
+    <p>
+      This is an independent project. It is not affiliated with, endorsed
+      by, or supported by Epson.
+    </p>
+  </description>
+  <launchable type="desktop-id">papercraft-print-et8550.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A gift box kit, ready to print on both sides</caption>
+      <image>https://raw.githubusercontent.com/christopher-straut/papercraft-print-et8550-linux/main/docs/images/window.png</image>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>Graphics</category>
+  </categories>
+  <provides>
+    <binary>papercraft-print-et8550</binary>
+  </provides>
+  <releases>
+    <release version="1.0.0" date="2026-12-26"/>
+  </releases>
+</component>

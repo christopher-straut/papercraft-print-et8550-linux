@@ -1,0 +1,14 @@
+font 'DejaVu Sans'
+
+=== panel-sizes
+   ~ panel-#x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ panel-#x#: column # wide, # problem(s)
+   ~ panel-#x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ panel-#x#: column # wide, # problem(s)
+   ~ panel-#x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ panel-#x#: column # wide, # problem(s)
+   ~ two-causes-#x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ two-causes-#x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ two-causes-#x#: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   ~ chest, smallest window: window #x# (smallest #x#), panel #x# at #,# (smallest height #), # problem(s)
+   layout problems: 0

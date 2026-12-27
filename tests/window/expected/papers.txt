@@ -1,0 +1,90 @@
+font 'DejaVu Sans'
+
+=== papers
+## mixed.pdf on Letter: the panel offers different paper for each page
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 2' previous (off) next
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 tip 'Every page of the PDF prints smaller by the same amount, just enough for the artwork of every page to fit the chosen paper, so the pages stay in scale with each other. Shrinking is off for each file you open.'
+   captions 'Page 1' / '' (hidden) notice '[note] Page 1 is 11 x 17 in, and will print at exact size in the middle of the 8.5x11 (Letter) paper chosen in Print settings.'
+   problem (hidden) '' | other settings
+   panel (warning): 'Page 1 is bigger than the 8.5x11 (Letter) paper chosen in Print settings'
+     line 'Page 1 is 11 x 17 in. Artwork that doesn't fit on the 8.5x11 (Letter) paper will be cut off.'
+     • 'Page 2 has artwork to its edges, and Borderless is off in Print settings. With borders, the printer leaves the outer 1/8 inch of each sheet of paper white, so artwork there will be cut off.'
+     heading 'Ways to print all the artwork:' | size 'Change the paper size to 11x17 (Tabloid)' menu [11x17 (Tabloid) (recommended) / 297x420 mm (A3) / 13x19 (Super B)] | groups 'Print page 1 on 11x17 (Tabloid) and page 2 on 8.5x11 (Letter) with Borderless on' | borderless (hidden) | shrink 'Turn on Shrink pages to fit the paper (67%)'
+   back quit (hidden) next 'Next' status ''
+## each page with its own print settings: two Print settings steps
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings for page 1 · 1 of 2' | position 'Page 1 of 2' (hidden) previous (off) next (off)
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '11x17 (Tabloid)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## the second Print settings
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings for page 2 · 2 of 2' | position 'Page 2 of 2' (hidden) previous (off) next (off)
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 2' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## back to the first: its own ink kept
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings for page 1 · 1 of 2' | position 'Page 1 of 2' (hidden) previous (off) next (off)
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '11x17 (Tabloid)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Print: two steps, the second changes the paper
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'mixed.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 2 steps, with 1 change of paper.' | progress (hidden) '0 of 2 pages sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1] | Change the paper: 2
+     step 'Load the paper: Page 1': Skip page 1
+     step 'Change the paper: Page 2': Skip page 2
+   box 'Load the paper': 'Load a blank sheet of 11x17 (Tabloid) paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Page 1' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## both steps printed
+   trail '✓ File › ✓ Layout › ✓ Print settings › ● Print' | file 'mixed.pdf' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 2 steps, with 1 change of paper.' | progress '2 of 2 pages sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓ | Change the paper: 2✓
+     step 'Load the paper: Page 1': Print page 1 again
+     step 'Change the paper: Page 2': Print page 2 again
+   box '': 'Every page was sent to the printer.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Page 2' | stop (hidden)
+   back quit next 'Print another file' (main) status 'Page 2 was sent to the printer.'
+   sent: page 1 on (nothing sent), page 2 on (nothing sent)
+## the second settings changed to the first's size, kept apart while on show
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings for page 2 · 2 of 2' | position 'Page 2 of 2' (hidden) previous (off) next (off)
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '11x17 (Tabloid)' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 2' / '' (hidden) notice '[note] Page 2 is 8.5 x 11 in, and will print at exact size in the middle of the 11x17 (Tabloid) paper chosen in Print settings.'
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## and Borderless off: the same settings as the first, still apart
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings for page 2 · 2 of 2' | position 'Page 2 of 2' (hidden) previous (off) next (off)
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '11x17 (Tabloid)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 2' / '' (hidden) notice '[note] Page 2 is 8.5 x 11 in, and will print at exact size in the middle of the 11x17 (Tabloid) paper chosen in Print settings.'
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Back: one set of settings for both pages
+   trail '✓ File › ✓ Layout › ● Print settings › ○ Print' | file 'mixed.pdf' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 2' previous (off) next
+   profile 'Custom settings' paper 'Epson Premium Semigloss, high' size '11x17 (Tabloid)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 (hidden) shrink 0 (off) tip 'Every page prints whole at exact size on the chosen paper, so no page needs shrinking.'
+   captions 'Page 1' / '' (hidden) notice ''
+   problem (hidden) '' | other settings
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''

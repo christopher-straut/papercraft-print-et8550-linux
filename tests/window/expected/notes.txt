@@ -1,0 +1,7 @@
+font 'DejaVu Sans'
+
+=== notes
+## setup note
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file '' | note (hidden) ''
+   File: open
+   back (hidden) (off) quit (hidden) next 'Next' (off) status ''

@@ -1,0 +1,20 @@
+font 'DejaVu Sans'
+
+=== programs-missing
+## only lp is installed
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file '' | note '[error] The list of printers could not be read. The program lpstat could not be started. Install the package cups-client.
+[error] PDFs can't be opened until the package poppler-utils is installed.
+[error] HEIC photos can't be opened until the package libheif-examples is installed.'
+   File: open
+   back (hidden) (off) quit (hidden) next 'Next' (off) status ''
+   ok the note names the package lpstat is in
+   ok the note names the package for PDFs
+   ok the note names the package for HEIC photos
+## a PDF was chosen
+   trail '● File › ○ Layout › ○ Print settings › ○ Print' | file '' | note '[error] The list of printers could not be read. The program lpstat could not be started. Install the package cups-client.
+[error] PDFs can't be opened until the package poppler-utils is installed.
+[error] HEIC photos can't be opened until the package libheif-examples is installed.'
+   File: open
+   back (hidden) (off) quit (hidden) next 'Next' (off) status '[error] kit.pdf could not be opened. The program pdfinfo could not be started. Install the package poppler-utils.'
+   ok the PDF isn't opened, and the message names the package
+   ok a JPEG photo opens all the same

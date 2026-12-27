@@ -1,0 +1,11 @@
+font 'DejaVu Sans'
+
+=== bottom-message
+   ~ one line: words from # to #, Back from # to #
+   ok one line: the message's middle is level with the middle of Back and Next
+   ~ one line with an icon: icon from # to #, Back from # to #
+   ~ one line with an icon: words from # to #, Back from # to #
+   ok one line with an icon: the message's middle is level with the middle of Back and Next
+   ~ a long message: from # to #, Back from # to #
+   ok a tall message fills the row, with Back and Next at the bottom of the row
+   ~ a long message: window #x#, # problem(s)

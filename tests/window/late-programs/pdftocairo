@@ -1,0 +1,11 @@
+#!/bin/sh
+# test stand-in for pdftocairo, for the steps that put the folder $LATE_PROGRAMS first on PATH: waits
+# $PDFTOCAIRO_LATE seconds, then draws the page with the real pdftocairo, the next one on PATH. With
+# $PDFTOCAIRO_FAILS set, the stand-in fails in place of drawing.
+sleep "${PDFTOCAIRO_LATE:-0}"
+if [ -n "${PDFTOCAIRO_FAILS:-}" ]; then
+    echo "the test stand-in draws no page" >&2
+    exit 1
+fi
+rest=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$LATE_PROGRAMS" | paste -sd: -)
+PATH=$rest exec pdftocairo "$@"

@@ -1,0 +1,11 @@
+font 'DejaVu Sans'
+
+=== screen
+   ~ chest on #x#, one cause on #x#: the settings scroll by #, panel shown, # high (needs #), # other cause(s), shrink shown
+   ~ chest on #x#, one cause: column # wide, # problem(s)
+   ~ two causes on #x#: the settings scroll by #, panel shown, # high (needs #), # other cause(s), shrink shown
+   ~ two causes: column # wide, # problem(s)
+   ~ the error on #x#: the settings scroll by #, panel shown, # high (needs #), # other cause(s), shrink shown
+   ~ the error: column # wide, # problem(s)
+   ~ no panel on #x#: the settings scroll by #, panel hidden, # high (needs #), # other cause(s), shrink shown
+   ~ no panel: column # wide, # problem(s)

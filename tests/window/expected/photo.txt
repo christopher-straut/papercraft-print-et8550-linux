@@ -1,0 +1,53 @@
+font 'DejaVu Sans'
+
+=== photo
+## a photo opens on Print settings: nothing to lay out
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'p3.jpg' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Luster 72 lb, 8.5x11 (Letter)' paper 'Epson Premium Semigloss, high' size '8.5x11 (Letter)' borderless 0 source 'Rear paper feed' ink 'Color'
+   whole 0 shrink 0 (off) (hidden) tip ''
+   captions 'Photo' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Satin 4x6
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'p3.jpg' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Satin 72 lb, 4x6' paper 'Epson Premium Semigloss, high' size '4x6' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 0 shrink 0 (off) (hidden) tip ''
+   captions 'Photo' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+   trim after dragging left: 0.500 0.500
+## Print
+   trail '✓ File › Layout › ✓ Print settings › ● Print' | file 'p3.jpg' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress (hidden) '0 of 1 page sent to the printer.' | pages at 100%
+   plan: [Load the paper: 1]
+     step 'Load the paper: Photo': Skip page 1 (hidden)
+   box 'Load the paper': 'Load a blank sheet of 4x6 paper in the rear paper feed, with the printable side facing you and a short edge first.'
+   problem (hidden) ''
+   print 'Start printing' | preview 'Photo' | stop (hidden)
+   back quit (hidden) next 'Next' (hidden) status ''
+## photo printed: done
+   trail '✓ File › Layout › ✓ Print settings › ● Print' | file 'p3.jpg' | note (hidden) ''
+   Print: printer 'Epson ET-8550' copies 1 | 'Printing takes 1 step.' | progress '1 of 1 page sent to the printer.' | pages at 100%
+   plan: Load the paper: 1✓
+     step 'Load the paper: Photo': Print page 1 again (hidden)
+   box '': 'Every page was sent to the printer.'
+   problem (hidden) ''
+   print 'Print again' | preview (hidden) 'Photo' | stop (hidden)
+   back quit next 'Print another file' (main) status 'The photo was sent to the printer.'
+## whole photo
+   trail '✓ File › Layout › ● Print settings › ○ Print' | file 'p3.jpg' | note (hidden) ''
+   Settings: 'Print settings' | position 'Page 1 of 1' (hidden) previous (off) next (off)
+   profile 'Satin 72 lb, 4x6' paper 'Epson Premium Semigloss, high' size '4x6' borderless 1 source 'Rear paper feed' ink 'Color'
+   whole 1 shrink 0 (off) (hidden) tip ''
+   captions 'Photo' / '' (hidden) notice ''
+   problem (hidden) '' | other settings (hidden)
+   panel (hidden)
+   back quit (hidden) next 'Next' status ''
+## Back from Print settings: File
+   trail '● File › Layout › ○ Print settings › ○ Print' | file 'p3.jpg' | note (hidden) ''
+   File: open
+   back (hidden) quit (hidden) next 'Next' status ''
