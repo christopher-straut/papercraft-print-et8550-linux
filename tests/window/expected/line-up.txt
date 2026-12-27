@@ -2,7 +2,7 @@ font 'DejaVu Sans'
 
 === line-up
    no file open, menu: Line up fronts and backs… | About Papercraft Print ET-8550
-   about: Papercraft Print ET-8550 | Version 1.0.0 / Epson's driver: version 1.2.44 /  / Papercraft Print ET-8550 is an independent project. It is not affiliated with, endorsed by, or supported by Epson. EPSON is a registered trademark of Seiko Epson Corporation. /  / MIT license
+   about: Papercraft Print ET-8550 | Version # / Epson's driver: version 1.2.44 /  / Papercraft Print ET-8550 is an independent project. It is not affiliated with, endorsed by, or supported by Epson. EPSON is a registered trademark of Seiko Epson Corporation. /  / MIT license
    papers: Plain paper, Epson Matte, Epson Photo Quality Ink Jet, Epson Ultra Glossy, Epson Premium Glossy, Epson Premium Semigloss, Photo Paper Glossy, Thick paper, 0.6 to 0.8 mm, Thick paper, 0.8 to 1.3 mm; 11 sizes
 ## opened
    paper 'Plain paper', '8.5x11 (Letter)' | sheets 3 | 'Print 3 fronts' 'Print 3 backs' (off) | check front back (off)

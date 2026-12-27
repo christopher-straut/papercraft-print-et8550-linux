@@ -19,6 +19,9 @@ jobs:
     name: Build and test on Debian 13
     runs-on: ubuntu-latest
     container: debian:trixie
+    # A run takes about ten minutes. GitHub ends a run that hangs after
+    # this many.
+    timeout-minutes: 45
     outputs:
       artifact: ${{ steps.artifact.outputs.name }}
     steps:
@@ -131,16 +134,38 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # For a version tag, once every step above has passed: a draft release
-  # with the package this run built and tested. GitHub shows the draft
-  # only to the people who can change the repository, until one of them
-  # publishes it. A run started again for the same tag replaces the
-  # package of the draft, and leaves a published release as it is.
+  # Every run that is not for a version tag: the steps of the release job
+  # as far as the call that makes the release. The script prints the
+  # title, the package and the notes the release would have.
+  rehearse:
+    name: Rehearse the release
+    needs: build
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist
+
+      - name: Show the release a version tag would make
+        run: sh .github/scripts/draft-release.sh --show dist/*.deb "Papercraft Print ET-8550"
+
+  # For a version tag, once every step of the build job has passed: a
+  # draft release with the package this run built and tested. GitHub
+  # shows the draft only to the people who can change the repository,
+  # until one of them publishes it. A run started again for the same tag
+  # replaces the package of the draft, and leaves a published release as
+  # it is.
   release:
     name: Draft the release
     needs: build
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
@@ -155,4 +180,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: sh packaging/draft-release.sh "$GITHUB_REF_NAME" dist/papercraft-print-et8550_*_amd64.deb
+        run: sh .github/scripts/draft-release.sh "$GITHUB_REF_NAME" dist/*.deb "Papercraft Print ET-8550"

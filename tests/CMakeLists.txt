@@ -65,8 +65,9 @@ add_test(NAME app-checks
     COMMAND ${CMAKE_COMMAND} -E env APP=$<TARGET_FILE:papercraft-print-et8550>
         STANDINS=${CMAKE_CURRENT_SOURCE_DIR}/window/programs $<TARGET_FILE:app-checks>)
 
-# The script that drafts a release for a version tag, packaging/draft-release.sh, with a stand-in for gh:
-# the release it makes for a new tag, and what it does for a tag that has a draft or a published release.
-# Runs with ctest; reaches nothing on GitHub.
+# The script that drafts a release for a version tag, .github/scripts/draft-release.sh, with a stand-in for
+# gh: the release it makes for a new tag, the release it prints for a rehearsal, and what it does for a tag
+# that has a draft or a published release. Runs with ctest; reaches nothing on GitHub. The script, its test
+# and the stand-in are the same files in every project that uses them.
 add_test(NAME draft-release
-    COMMAND sh ${CMAKE_CURRENT_SOURCE_DIR}/release/run.sh ${CMAKE_CURRENT_BINARY_DIR}/release)
+    COMMAND sh ${CMAKE_SOURCE_DIR}/.github/scripts/draft-release-test.sh ${CMAKE_CURRENT_BINARY_DIR}/release)
