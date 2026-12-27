@@ -1,3 +1,10 @@
+papercraft-print-et8550 (1.0.1) trixie; urgency=medium
+
+  * The CI tests the steps of a release on every change. The app is the
+    same as in 1.0.0.
+
+ -- Christopher Straut <chris@straut.net>  Sun, 27 Dec 2026 00:05:44 -0500
+
 papercraft-print-et8550 (1.0.0) trixie; urgency=medium
 
   * Initial release.
